@@ -23,7 +23,7 @@ const Services = () => {
             <div className="web__developmet grid">
 
             <div className="tab__left">
-                <img className='WEB' src={WEB} alt="WEB" />
+                <img className='WEB' src={WEB} alt="Web development" />
             </div>
 
                 <div className="tab__right">
@@ -34,9 +34,9 @@ const Services = () => {
                 </div>
                 <div className="tab__line"></div>
                 <div className="tab__description">
-                 Our web app development services encompass a wide range of technologies and 
-                 frameworks, allowing us to create dynamic and interactive web applications 
-                 that captivate users and leave a lasting impression.
+                 Custom web applications and business systems such as ERP, billing, booking
+                 and internal dashboards, built with React, Angular, Spring Boot, .NET or
+                 Laravel to fit your team and budget.
                 </div>
 
             </div>
@@ -54,15 +54,14 @@ const Services = () => {
                 </div>
                 <div className="tab__line"></div>
                 <div className="tab__description">
-                Our web design services focus on creating visually stunning, engaging websites 
-                using modern UI/UX principles, responsive design, and multimedia integration, 
-                delivering impactful designs.
+                Fast, mobile-friendly websites and UI/UX design that explain what you do
+                clearly and turn visitors into enquiries, with SEO basics set up from day one.
                     </div>
 
             </div>
 
             <div className="tab__rightwd">
-                <img className='Designing' src={Designing} alt="WEB" />
+                <img className='Designing' src={Designing} alt="Web design" />
             </div>
             
 
@@ -71,20 +70,19 @@ const Services = () => {
             <div className="android__development grid">            
 
             <div className="tab__left">
-                <img className='android' src={Android} alt="WEB" />
+                <img className='android' src={Android} alt="Mobile app development" />
             </div>
             
             <div className="tab__rightad">
 
                 <div className="tab__title">
-                    <span className='firstad'>Android</span>
+                    <span className='firstad'>Mobile App</span>
                     <span className='secondad'>Development</span>
                 </div>
                 <div className="tab__line"></div>
                 <div className="tab__description">
-                With the mobile app market booming, we leverage our expertise to develop user-friendly
-                and feature-rich mobile applica- tions for both Android and iOS platforms. From concept
-                to deployment, we ensure seamless user experiences and outstanding performance.
+                User-friendly mobile apps for Android and iOS, from first prototype to store
+                release, with ongoing updates and support after launch.
                     </div>
 
             </div>

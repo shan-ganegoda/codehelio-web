@@ -17,7 +17,7 @@ const FORMSPREE_ID = process.env.REACT_APP_FORMSPREE_ID
 const Contact = () => {
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
 
   const openMailApp = () => {
     const subject = encodeURIComponent('Project enquiry from codehelio.com')
@@ -31,7 +31,7 @@ const Contact = () => {
 
     if (!FORMSPREE_ID) {
       openMailApp()
-      setStatus('sent')
+      setStatus('mailto')
       return
     }
 
@@ -89,6 +89,9 @@ const Contact = () => {
           <p className="form__status" role="status">
             {status === 'sending' && 'Sending...'}
             {status === 'sent' && 'Thanks! We will reply within one business day.'}
+            {status === 'mailto' && (
+              <>Your email app should open with your message. Press send there, or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>
+            )}
             {status === 'error' && (
               <>Sorry, that did not send. Please email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or message us on WhatsApp.</>
             )}
