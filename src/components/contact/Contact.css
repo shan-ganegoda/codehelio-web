@@ -1,6 +1,25 @@
 .contact__section{
     background-color: #070b28;
-    height: 25rem;
+    min-height: 28rem;
+    padding-bottom: 2rem;
+}
+
+.contact__title{
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+.form__status{
+    color: #fff;
+    min-height: 1.5rem;
+    margin: 0;
+    max-width: 22rem;
+}
+
+.form__status a{
+    color: #2a94f4;
 }
 
 .contact__content{
@@ -40,6 +59,8 @@
 }
 
 .button__send{
+    border: none;
+    cursor: pointer;
     color: #000;
     background-color: #fff;
     width: 2rem;
@@ -77,7 +98,7 @@
 
 .line{
     display: flex;
-    
+    text-decoration: none;
 }
 
 .line span{
@@ -229,5 +250,63 @@
     .button__send i{
         font-size: 1.5rem;
         font-weight: bold;
+    }
+}
+/* Mobile: simple stacked layout (replaces the offset-based positioning above) */
+@media only screen and (max-width: 950px){
+    .contact__section{
+        height: auto;
+        min-height: 0;
+        padding: 3rem 1.5rem;
+    }
+
+    .contact__content{
+        align-items: center;
+        gap: 2.5rem;
+        padding-top: 0;
+    }
+
+    .left__side{
+        position: static;
+        left: auto;
+        width: 100%;
+        max-width: 22rem;
+        padding-right: 0;
+        border: none;
+    }
+
+    .message__input{
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .action{
+        width: 100%;
+    }
+
+    .email{
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .right__side{
+        align-items: center;
+    }
+
+    .details{
+        position: static;
+        align-items: center;
+    }
+
+    .line span{
+        margin-right: 0;
+        font-size: 1.25rem;
+    }
+
+    .logo{
+        position: static;
+        width: 12rem;
+        margin-top: 1.5rem;
     }
 }

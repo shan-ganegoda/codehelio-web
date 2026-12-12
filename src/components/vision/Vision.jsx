@@ -21,9 +21,8 @@ const Vision = () => {
             </div>
 
             <div className="vision__description">
-                <p>we offer innovative,expert solutions that align with objectives
-                    ,ensuring optimal functionality,scalability, and user experience, fostering
-                    success in the digital realm.
+                <p>We plan, design, build and support software around your goals, so it is reliable,
+                    scales as you grow, and is easy for your team and customers to use.
                 </p>
             </div>
 
@@ -36,10 +35,9 @@ const Vision = () => {
                     <img className='icon-image' id='visionicon' src={VisionImg} alt="Vision" />
                     <p className="card__titlev"><i class="uil uil-eye"></i>Vision</p>
                     <p className='card__description'>
-                    CodeHelio aims to lead innovation, inspire a digital revolution, and
-                     drive growth for businesses and individuals. Their exceptional 
-                     software products, focusing on reliability, scalability, 
-                     and intuitive design, set industry standards.
+                    To be the software partner small and growing businesses trust to turn
+                     their ideas and processes into reliable, scalable and easy-to-use
+                     products.
                     </p>
                     </CardContent>
                 </Card>
@@ -48,9 +46,9 @@ const Vision = () => {
                     <img className='icon-image' id='missionicon' src={MissionImg} alt="Mission" />
                     <p className="card__titlem"><i class="uil uil-focus-target"></i>Mission</p>
                     <p className='card__descriptionm'>
-                    At CodeHelio, our mission is to empower businesses and individuals 
-                    with exception- al software products. We strive to be the driving 
-                    force behind our clients' growth
+                    At CodeHelio, our mission is to help businesses grow with software that
+                    solves real problems, ships on schedule, and keeps working long after
+                    launch.
                     </p>
                 </Card>
 
