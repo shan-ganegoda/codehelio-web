@@ -9,40 +9,35 @@ const PHONE_DISPLAY = '+94 71 396 6621'
 const PHONE_INTL = '94713966621'
 const WHATSAPP_URL = `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent('Hi CodeHelio, I would like to discuss a project.')}`
 
-// Set REACT_APP_FORMSPREE_ID (e.g. in .env.local or your hosting build settings) to the
-// form id from https://formspree.io (the part after /f/). Without it, the form falls back
-// to opening the visitor's email app with the message filled in, so no enquiry is lost.
-const FORMSPREE_ID = process.env.REACT_APP_FORMSPREE_ID
+// Enquiries are sent by the `contact` Cloud Function (functions/index.js), which emails them
+// through Gmail SMTP. Firebase Hosting routes /api/contact to it. For local testing against the
+// emulator or a deployed function, set REACT_APP_CONTACT_ENDPOINT in .env.local.
+const CONTACT_ENDPOINT = process.env.REACT_APP_CONTACT_ENDPOINT || '/api/contact'
 
 const Contact = () => {
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
-
-  const openMailApp = () => {
-    const subject = encodeURIComponent('Project enquiry from codehelio.com')
-    const body = encodeURIComponent(`${message}\n\nReply to: ${email}`)
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
-  }
+  const [website, setWebsite] = useState('') // honeypot: real visitors never see or fill this
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [errorText, setErrorText] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!message.trim() || !email.trim()) return
 
-    if (!FORMSPREE_ID) {
-      openMailApp()
-      setStatus('mailto')
-      return
-    }
-
     setStatus('sending')
+    setErrorText('')
     try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, message, _subject: 'Project enquiry from codehelio.com' }),
+        body: JSON.stringify({ email, message, website }),
       })
-      if (!res.ok) throw new Error(`Formspree returned ${res.status}`)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.ok) {
+        setErrorText(data.error || '')
+        throw new Error(`Contact endpoint returned ${res.status}`)
+      }
       setStatus('sent')
       setMessage('')
       setEmail('')
@@ -82,6 +77,16 @@ const Contact = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
+            <input
+              type="text"
+              name="website"
+              className="contact__hp"
+              tabIndex="-1"
+              autoComplete="off"
+              aria-hidden="true"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
             <button type="submit" className="button__send" aria-label="Send message" disabled={status === 'sending'}>
               <i className="uil uil-message"></i>
             </button>
@@ -89,11 +94,8 @@ const Contact = () => {
           <p className="form__status" role="status">
             {status === 'sending' && 'Sending...'}
             {status === 'sent' && 'Thanks! We will reply within one business day.'}
-            {status === 'mailto' && (
-              <>Your email app should open with your message. Press send there, or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>
-            )}
             {status === 'error' && (
-              <>Sorry, that did not send. Please email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or message us on WhatsApp.</>
+              <>{errorText || 'Sorry, that did not send.'} Please email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or message us on WhatsApp.</>
             )}
           </p>
         </form>
