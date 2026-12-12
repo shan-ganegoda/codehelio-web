@@ -18,8 +18,17 @@ const Contact = () => {
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
   const [website, setWebsite] = useState('') // honeypot: real visitors never see or fill this
-  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
   const [errorText, setErrorText] = useState('')
+
+  // Used when the mail function is unreachable (not deployed yet, offline, server error):
+  // open the visitor's email app with their message so the enquiry is never lost.
+  const openMailApp = () => {
+    const subject = encodeURIComponent('Project enquiry from codehelio.com')
+    const body = encodeURIComponent(`${message}\n\nReply to: ${email}`)
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
+    setStatus('mailto')
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -27,22 +36,30 @@ const Contact = () => {
 
     setStatus('sending')
     setErrorText('')
+    let res
     try {
-      const res = await fetch(CONTACT_ENDPOINT, {
+      res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email, message, website }),
       })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || !data.ok) {
-        setErrorText(data.error || '')
-        throw new Error(`Contact endpoint returned ${res.status}`)
-      }
+    } catch (err) {
+      openMailApp()
+      return
+    }
+
+    const data = await res.json().catch(() => null)
+    if (res.ok && data && data.ok) {
       setStatus('sent')
       setMessage('')
       setEmail('')
-    } catch (err) {
+    } else if (data && (res.status === 400 || res.status === 429)) {
+      // The function answered but rejected the input: show its reason.
+      setErrorText(data.error || '')
       setStatus('error')
+    } else {
+      // No JSON answer (e.g. 404 because the function isn't deployed) or a server error.
+      openMailApp()
     }
   }
 
@@ -94,6 +111,9 @@ const Contact = () => {
           <p className="form__status" role="status">
             {status === 'sending' && 'Sending...'}
             {status === 'sent' && 'Thanks! We will reply within one business day.'}
+            {status === 'mailto' && (
+              <>Your email app should open with your message. Press send there, or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>
+            )}
             {status === 'error' && (
               <>{errorText || 'Sorry, that did not send.'} Please email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or message us on WhatsApp.</>
             )}
