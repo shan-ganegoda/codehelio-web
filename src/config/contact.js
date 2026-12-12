@@ -1,14 +1,10 @@
 // Contact form settings.
 //
-// The form sends enquiries with EmailJS (https://www.emailjs.com, free plan: 200 emails/month).
-// EmailJS holds the Gmail connection, so no Gmail password is ever in this code.
-// These three values are public by design and safe to commit. Fill them in from your
-// EmailJS dashboard, or set them at build time with the matching REACT_APP_ variables.
+// The form posts enquiries to a free Google Apps Script web app (see apps-script/), which
+// emails them to hr.codehelio@gmail.com. Paste the web app URL (ends in /exec) below, or set
+// REACT_APP_CONTACT_SCRIPT_URL at build time. The URL is public by design and safe to commit.
 //
-// Until they are filled in, the form opens the visitor's own email app instead.
+// Until it is filled in, or if the script can't be reached, the form opens the visitor's
+// own email app instead so no enquiry is lost.
 
-export const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || ''  // Email Services, e.g. 'service_abc123'
-export const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || '' // Email Templates, e.g. 'template_xyz789'
-export const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || ''   // Account > General > Public Key
-
-export const emailjsConfigured = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY)
+export const CONTACT_SCRIPT_URL = process.env.REACT_APP_CONTACT_SCRIPT_URL || ''

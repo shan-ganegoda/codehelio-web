@@ -1,7 +1,7 @@
 # Contact mailer Cloud Function (optional, not deployed)
 
-The website currently sends the contact form with **EmailJS** (free), configured in
-`src/config/contact.js`. This folder holds an alternative that sends through Gmail SMTP
+The website currently sends the contact form with a free **Google Apps Script** web app
+(see `apps-script/`). This folder holds an alternative that sends through Gmail SMTP
 from a Firebase Cloud Function. It needs the **Blaze** (pay-as-you-go) plan, so it is not
 part of `firebase.json` yet.
 

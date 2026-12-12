@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
-import emailjs from '@emailjs/browser'
 import './Contact.css'
-import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, emailjsConfigured } from '../../config/contact'
+import { CONTACT_SCRIPT_URL } from '../../config/contact'
 
 import Logo from '../../assets/1Artboard/CodeHelio_Logo_light.webp'
 
@@ -18,7 +17,7 @@ const Contact = () => {
   const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
   const [errorText, setErrorText] = useState('')
 
-  // Used when EmailJS isn't set up or can't send: open the visitor's email app with their
+  // Used when the mail script isn't set up or can't be reached: open the visitor's email app with their
   // message so the enquiry is never lost.
   const openMailApp = () => {
     const subject = encodeURIComponent('Project enquiry from codehelio.com')
@@ -37,30 +36,37 @@ const Contact = () => {
       return
     }
 
-    if (!emailjsConfigured) {
+    if (!CONTACT_SCRIPT_URL) {
       openMailApp()
       return
     }
 
     setStatus('sending')
     setErrorText('')
+    let data
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_email: email,
-          reply_to: email,
-          message,
-          page: window.location.href,
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      )
+      // text/plain keeps this a "simple" request, so the browser skips the CORS preflight
+      // that Apps Script can't answer.
+      const res = await fetch(CONTACT_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email, message, website, page: window.location.href }),
+      })
+      data = await res.json()
+    } catch (err) {
+      // Script unreachable or not deployed: don't lose the enquiry.
+      openMailApp()
+      return
+    }
+
+    if (data && data.ok) {
       setStatus('sent')
       setMessage('')
       setEmail('')
-    } catch (err) {
-      // EmailJS unreachable, quota reached or misconfigured: don't lose the enquiry.
+    } else if (data && data.error) {
+      setErrorText(data.error)
+      setStatus('error')
+    } else {
       openMailApp()
     }
   }
