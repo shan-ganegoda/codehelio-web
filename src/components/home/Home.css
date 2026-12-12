@@ -109,7 +109,28 @@
     top: -17rem;
 }
 
-.buttons button{
+.buttons a{
+    text-decoration: none;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.buttons .btn__secondary{
+    color: #fff;
+    background-color: transparent;
+    border: 1px solid #fff;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-size: large;
+    font-weight: 500;
+    margin-left: 1rem;
+}
+
+.buttons .btn__secondary:hover{
+    background-color: rgba(255,255,255,0.1);
+}
+
+.buttons button, .buttons .btn__start{
     color: #fff;
     background-color: #1776f5;
     border: none;   
@@ -122,6 +143,11 @@
 
 .shape{
     margin-left: 2rem;
+}
+
+.buttons .shape{
+    margin-left: 1rem;
+    flex-shrink: 0;
 }
 
 /* BREAKPOINTS */
@@ -400,5 +426,26 @@
     .home__img{
         width: 20rem;
         left: 10%;
+    }
+}
+@media only screen and (max-width: 768px){
+    .buttons{
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .buttons .btn__secondary{
+        margin-left: 0;
+    }
+
+    .buttons .shape{
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 768px){
+    /* hero has fixed offsets on mobile; keep one CTA so it never overlaps the next section */
+    .buttons .btn__secondary{
+        display: none;
     }
 }

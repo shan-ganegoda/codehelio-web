@@ -6,6 +6,7 @@ import Services from './components/services/Services';
 import Why from './components/why/Why';
 import Contact from './components/contact/Contact';
 import Technologies from './components/technologies/Technologies';
+import Projects from './components/projects/Projects';
 
 
 
@@ -19,6 +20,7 @@ function App() {
        <Services />
        <Why />
        <Technologies />
+       <Projects />
        <Contact />
         
     </main>
