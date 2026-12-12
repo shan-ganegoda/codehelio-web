@@ -6,12 +6,12 @@ import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 
 import TitleImg from '../../assets/4Artboard/why.png'
-import ManImg from '../../assets/4Artboard/Caution.webp'
+import ManImg from '../../assets/4Artboard/Caution.png'
 
-import Community from '../../assets/5Artboard/Community.webp'
-import DataReport from '../../assets/5Artboard/Data-report.webp'
-import Security from '../../assets/5Artboard/Data-security.webp'
-import Idea from '../../assets/5Artboard/Idea.webp'
+import Community from '../../assets/5Artboard/Community.png'
+import DataReport from '../../assets/5Artboard/Data-report.png'
+import Security from '../../assets/5Artboard/Data-security.png'
+import Idea from '../../assets/5Artboard/Idea.png'
 import Technology from '../../assets/6Artboard/technology.png'
 
 const Why = () => {
@@ -29,13 +29,13 @@ const Why = () => {
                 <Card className='box__card'>
                    <CardContent>
                         <img className='boxImg' src={Community} alt="" />
-                        <p className="card__title">Long-term Support</p>
+                        <p className="card__title">Community</p>
                    </CardContent>
                 </Card>
 
                 <p className='box__description'>
-                    We don't disappear after launch. Every project includes support and
-                    updates, and we have kept our own products running and current for years.
+                    A thriving community where experts and enthusiasts come together to exchange 
+                    insights, solve challenges, and elevate their understanding of technology. 
                 </p>
                 </div>
 
@@ -48,8 +48,9 @@ const Why = () => {
                 </Card>
 
                 <p className='box__description'>
-                    Your data and your customers' data are protected with secure hosting, SSL,
-                    access controls and backups. Your code and data always belong to you.
+                    Understanding the critical importance of safeguarding your data and ensuring
+                    your digital interactions remain confiden- tial. Your privacy is not just a 
+                    feature-it's a fundamental aspect of our offerings.
                 </p>
                 </div>
 
@@ -59,14 +60,15 @@ const Why = () => {
 
                 <div className='card__content'>
                 <p className='box__description'>
-                Fixed-scope phases with clear milestones, a weekly demo and a shared
-                progress board, so you always know what is done, what is next and what it costs.
+                Our solutions provide intuitive interfaces, robust collaboration features, and real-time
+                tracking capabilities that enable you to chart your project's course, allocate resources 
+                wisely, and meet milestones confidently meka project planekata.
                 </p>
 
                 <Card className='box__card'>
                    <CardContent>
                         <img className='boxImg' src={DataReport} alt="" />
-                        <p className="card__title">Clear Process</p>
+                        <p className="card__title">Project Planning</p>
                         
                    </CardContent>
                 </Card>
@@ -77,14 +79,16 @@ const Why = () => {
                 <div className='card__content'>
 
                 <p className='box__description'>
-                Have an idea but not a spec? We start with a short discovery session and a
-                clickable prototype, so you can test the idea before committing to a full build.
+                We understand that progress is driven by those who dare to
+                think differently. Our platform is a canvas where your new ideas
+                can come to life, supported by cutting-edge tools and expert
+                guidance
                 </p>
 
                 <Card className='box__card'>
                    <CardContent>
                         <img className='boxImg' src={Idea} alt="" />
-                        <p className="card__title">Idea to Product</p>
+                        <p className="card__title">Idea</p>
                    </CardContent>
                 </Card>
 
