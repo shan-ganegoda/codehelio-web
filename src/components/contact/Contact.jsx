@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import './Contact.css'
+import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, emailjsConfigured } from '../../config/contact'
 
 import Logo from '../../assets/1Artboard/CodeHelio_Logo_light.webp'
 
@@ -9,11 +11,6 @@ const PHONE_DISPLAY = '+94 71 396 6621'
 const PHONE_INTL = '94713966621'
 const WHATSAPP_URL = `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent('Hi CodeHelio, I would like to discuss a project.')}`
 
-// Enquiries are sent by the `contact` Cloud Function (functions/index.js), which emails them
-// through Gmail SMTP. Firebase Hosting routes /api/contact to it. For local testing against the
-// emulator or a deployed function, set REACT_APP_CONTACT_ENDPOINT in .env.local.
-const CONTACT_ENDPOINT = process.env.REACT_APP_CONTACT_ENDPOINT || '/api/contact'
-
 const Contact = () => {
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
@@ -21,8 +18,8 @@ const Contact = () => {
   const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
   const [errorText, setErrorText] = useState('')
 
-  // Used when the mail function is unreachable (not deployed yet, offline, server error):
-  // open the visitor's email app with their message so the enquiry is never lost.
+  // Used when EmailJS isn't set up or can't send: open the visitor's email app with their
+  // message so the enquiry is never lost.
   const openMailApp = () => {
     const subject = encodeURIComponent('Project enquiry from codehelio.com')
     const body = encodeURIComponent(`${message}\n\nReply to: ${email}`)
@@ -34,31 +31,36 @@ const Contact = () => {
     e.preventDefault()
     if (!message.trim() || !email.trim()) return
 
-    setStatus('sending')
-    setErrorText('')
-    let res
-    try {
-      res = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, message, website }),
-      })
-    } catch (err) {
+    // Spam trap: bots fill every field, people never see this one.
+    if (website) {
+      setStatus('sent')
+      return
+    }
+
+    if (!emailjsConfigured) {
       openMailApp()
       return
     }
 
-    const data = await res.json().catch(() => null)
-    if (res.ok && data && data.ok) {
+    setStatus('sending')
+    setErrorText('')
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_email: email,
+          reply_to: email,
+          message,
+          page: window.location.href,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      )
       setStatus('sent')
       setMessage('')
       setEmail('')
-    } else if (data && (res.status === 400 || res.status === 429)) {
-      // The function answered but rejected the input: show its reason.
-      setErrorText(data.error || '')
-      setStatus('error')
-    } else {
-      // No JSON answer (e.g. 404 because the function isn't deployed) or a server error.
+    } catch (err) {
+      // EmailJS unreachable, quota reached or misconfigured: don't lose the enquiry.
       openMailApp()
     }
   }
