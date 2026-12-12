@@ -1,9 +1,13 @@
 /**
  * CodeHelio contact form mailer (Google Apps Script web app).
  *
- * Free: runs under the hr.codehelio@gmail.com Google account and sends with MailApp,
+ * Free: runs under the hr.codehelio@gmail.com Google account and sends with GmailApp,
  * so no passwords, secrets or paid plans are needed. Gmail allows about 100 emails a day
  * from Apps Script on a free account.
+ *
+ * Gmail only lets an account send from its own address, so the email can't truly come
+ * "from" the visitor. Instead the visitor's address is the sender name, the Reply-To and
+ * part of the subject, so hitting Reply answers them directly.
  *
  * Setup: see apps-script/README.md. Deploy as a web app with
  *   Execute as: Me (hr.codehelio@gmail.com)
@@ -16,6 +20,7 @@ var MAX_MESSAGE = 5000;
 var PER_SENDER_LIMIT = 3;                    // messages per sender email...
 var PER_SENDER_WINDOW_SEC = 10 * 60;         // ...per 10 minutes
 var GLOBAL_HOURLY_LIMIT = 30;                // all senders together, per hour
+var LABEL_NAME = 'Website enquiries';       // Gmail label added to every enquiry
 var EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
 function doPost(e) {
@@ -42,17 +47,32 @@ function doPost(e) {
       return json_({ ok: false, error: 'Too many messages. Please try again later or email us directly.' });
     }
 
-    MailApp.sendEmail({
-      to: TO_EMAIL,
-      replyTo: email,
-      name: 'CodeHelio website',
-      subject: 'New project enquiry from ' + email,
-      body: 'From: ' + email + '\n\n' + message + '\n\n---\nSent from the contact form' + (page ? ' on ' + page : '') + '.',
-    });
+    sendEnquiry_(email, message, page);
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'We could not send your message right now.' });
+  }
+}
+
+function sendEnquiry_(email, message, page) {
+  // A short reference makes the subject unique so we can find the thread afterwards.
+  var ref = Utilities.getUuid().slice(0, 6);
+  var subject = 'Website enquiry from ' + email + ' [#' + ref + ']';
+  GmailApp.sendEmail(TO_EMAIL, subject,
+    'From: ' + email + '\n\n' + message + '\n\n---\nSent from the contact form' + (page ? ' on ' + page : '') + '.\nReply to this email to answer ' + email + '.',
+    { name: email + ' (via codehelio.com)', replyTo: email });
+
+  // Mail an account sends to itself is filed under Sent only. Move it to the Inbox,
+  // mark it unread and label it so new enquiries are easy to spot.
+  for (var i = 0; i < 5; i++) {
+    Utilities.sleep(1000);
+    var threads = GmailApp.search('subject:"[#' + ref + ']" newer_than:1d', 0, 1);
+    if (threads.length) {
+      var label = GmailApp.getUserLabelByName(LABEL_NAME) || GmailApp.createLabel(LABEL_NAME);
+      threads[0].moveToInbox().markUnread().addLabel(label);
+      return;
+    }
   }
 }
 
@@ -79,5 +99,5 @@ function json_(obj) {
 
 // Run this once from the editor to grant the "send email" permission and test delivery.
 function testSend() {
-  MailApp.sendEmail(TO_EMAIL, 'CodeHelio contact form test', 'If you can read this, the contact form mailer works.');
+  sendEnquiry_('test.visitor@example.com', 'If you can read this in your Inbox, the contact form mailer works.', 'script editor test');
 }

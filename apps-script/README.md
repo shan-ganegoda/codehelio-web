@@ -10,7 +10,7 @@ enquiries to hr.codehelio@gmail.com. No passwords or paid plans are involved.
 3. Replace the contents of `Code.gs` with this folder's `Code.gs`, then **Save**.
 4. In the function dropdown choose `testSend` and click **Run**. Allow the permissions
    (if Google says the app isn't verified: **Advanced** > **Go to CodeHelio contact form**).
-   You should get a test email.
+   You should get a test email in your Inbox, labelled "Website enquiries".
 5. **Deploy** > **New deployment** > type **Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
