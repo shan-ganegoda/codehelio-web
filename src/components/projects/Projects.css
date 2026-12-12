@@ -16,7 +16,7 @@
 }
 
 .projects__head h2 span{
-    color: #2a94f4;
+    color: var(--brand-blue-light);
 }
 
 .projects__head p{
@@ -47,7 +47,7 @@
 }
 
 .project__type{
-    color: #2a94f4;
+    color: var(--brand-blue-light);
     margin: 0;
     font-size: var(--small-font-size);
     font-weight: 500;
@@ -63,7 +63,7 @@
 
 .project__link{
     color: #fff;
-    background-color: #1776f5;
+    background-color: var(--brand-blue);
     text-decoration: none;
     padding: 0.6rem 1.25rem;
     border-radius: 25px;
@@ -72,7 +72,7 @@
 }
 
 .project__link:hover{
-    background-color: #2a94f4;
+    background-color: var(--brand-blue-dark);
 }
 
 .project__stats{
@@ -107,7 +107,7 @@
 .project__body h4{
     margin: 0 0 0.5rem;
     font-weight: 500;
-    color: #ffb750;
+    color: var(--accent);
 }
 
 .project__body p{
@@ -119,7 +119,7 @@
 .project__quote{
     margin: 1.5rem 0 0;
     padding-left: 1rem;
-    border-left: 3px solid #2a94f4;
+    border-left: 3px solid var(--brand-blue-light);
     font-style: italic;
     color: #dfe2f0;
 }
@@ -166,10 +166,14 @@
     color: #c7cbe0;
 }
 
+.project__cta .btn__start:hover{
+    background-color: var(--brand-blue-dark);
+}
+
 .project__cta .btn__start{
     display: inline-block;
     color: #fff;
-    background-color: #1776f5;
+    background-color: var(--brand-blue);
     text-decoration: none;
     padding: 1rem 2rem;
     border-radius: 25px;

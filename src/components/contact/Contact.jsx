@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import './Contact.css'
 
-import Logo from '../../assets/1Artboard/CodeHelio_Logo.webp'
+import Logo from '../../assets/1Artboard/CodeHelio_Logo_light.webp'
 
 // Contact details shown on the site.
 const EMAIL = 'hr.codehelio@gmail.com'

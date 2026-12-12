@@ -19,7 +19,7 @@
 }
 
 .form__status a{
-    color: #2a94f4;
+    color: var(--brand-blue-light);
 }
 
 .contact__content{

@@ -63,7 +63,7 @@
     font-size: 5rem;
     font-weight: 400;
     color: transparent;
-    -webkit-text-stroke: 0.5px #fff;
+    -webkit-text-stroke: 1px #fff;
     text-stroke: 5px #fff;
     position: relative;
     top: -5rem;
@@ -81,7 +81,7 @@
 .line3{
     font-size: 4rem;
     font-weight: 400;
-    color: #1776f5;
+    color: var(--brand-blue-light);
     position: relative;
     top: -10rem;
 }
@@ -126,13 +126,17 @@
     margin-left: 1rem;
 }
 
+.buttons .btn__start:hover{
+    background-color: var(--brand-blue-dark);
+}
+
 .buttons .btn__secondary:hover{
     background-color: rgba(255,255,255,0.1);
 }
 
 .buttons button, .buttons .btn__start{
     color: #fff;
-    background-color: #1776f5;
+    background-color: var(--brand-blue);
     border: none;   
     padding: 1rem 2rem;
     border-radius: 25px;

@@ -20,7 +20,7 @@
 }
 
 .section__title span{
-    color: blue;
+    color: var(--brand-blue);
 }
 
 .Round__circle{
@@ -53,7 +53,7 @@
 }
 
 .second{
-    color: #ffb750;
+    color: var(--accent-strong);
 }
 
 .web__developmet{

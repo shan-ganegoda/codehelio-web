@@ -15,6 +15,15 @@
   --body-color: hsl(var(--hue), var(--sat), 98%);
   --container-color: #fff;
 
+  /*========== Brand colors (from the logo) ==========*/
+  --navy: #070b28;
+  --brand-blue: #007bc6;        /* logo blue: buttons, accents on light backgrounds */
+  --brand-blue-dark: #00609b;   /* hover / pressed */
+  --brand-blue-light: #2a94f4;  /* accents and links on dark backgrounds */
+  --brand-charcoal: #3f3f3f;    /* logo grey */
+  --accent: #ffb750;            /* warm accent on dark backgrounds */
+  --accent-strong: #db5115;     /* warm accent on light backgrounds */
+
   /*========== Font and typography ==========*/
   --body-font: 'Saira', sans-serif;
 

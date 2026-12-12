@@ -10,7 +10,7 @@ import List from '@mui/material/List';
 
 import { useState } from 'react';
 
-import Logo from '../../assets/1Artboard/CodeHelio_Logo.webp';
+import Logo from '../../assets/1Artboard/CodeHelio_Logo_light.webp';
 
 const Header = () => {
 

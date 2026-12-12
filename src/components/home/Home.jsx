@@ -28,10 +28,10 @@ const Home = () => {
            <div className="buttons">
               <a className='btn__start' href='#contact'>Get a free quote</a>
               <a className='btn__secondary' href='#projects'>See our work</a>
-              <Shape className='shape' color="#0cb4e8"/>     
-              <Shape className='shape' color="#ff19cd"/>     
-              <Shape className='shape' color="#3dff0d"/>
-              <Shape className='shape' color="#2d2e32"/>               
+              <Shape className='shape' color="#2a94f4"/>     
+              <Shape className='shape' color="#007bc6"/>     
+              <Shape className='shape' color="#ffb750"/>
+              <Shape className='shape' color="#3f3f3f"/>               
             </div>
             </div>
         </div>

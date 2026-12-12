@@ -14,9 +14,9 @@ const Services = () => {
             <p className='secondL'>We Offer</p>
         </div>
         <div className="roundsbar">
-            <Rounds color="plum"/>
-            <Rounds color="purple"/>
-            <Rounds color="plum"/>
+            <Rounds color="#2a94f4"/>
+            <Rounds color="#007bc6"/>
+            <Rounds color="#2a94f4"/>
         </div>
         <div className="bodycards">
 
