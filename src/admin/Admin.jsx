@@ -111,6 +111,13 @@ function Inbox({ session }) {
           try { new Notification('New chat message', { body: msg.body.slice(0, 120), tag: msg.conversation_id }) } catch (e) { /* ignore */ }
         }
       })
+      // Live changes start a moment after the channel joins: catch up once they are on.
+      .on('system', {}, (event) => {
+        if (event && event.extension === 'postgres_changes' && event.status === 'ok') {
+          loadConversations()
+          if (selectedRef.current) loadMessages(selectedRef.current)
+        }
+      })
       .subscribe((status) => { if (status === 'SUBSCRIBED') loadConversations() })
 
     const onVisible = () => {

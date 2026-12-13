@@ -59,6 +59,8 @@ export default function useLiveChat() {
         { event: 'INSERT', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversationId}` },
         (payload) => setMessages((prev) => lib.mergeMessages(prev, [payload.new])),
       )
+      // Live changes start a moment after the channel joins: catch up once they are on.
+      .on('system', {}, (event) => { if (event && event.extension === 'postgres_changes' && event.status === 'ok') fetchAll() })
       .subscribe((status) => { if (status === 'SUBSCRIBED') fetchAll() })
 
     // Catch up on anything missed while the tab was asleep.
