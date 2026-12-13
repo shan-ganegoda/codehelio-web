@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './Contact.css'
 import { CONTACT_SCRIPT_URL } from '../../config/contact'
+import useLiveChat from './useLiveChat'
 
 import Logo from '../../assets/1Artboard/CodeHelio_Logo_light.webp'
 
@@ -16,6 +17,16 @@ const Contact = () => {
   const [website, setWebsite] = useState('') // honeypot: real visitors never see or fill this
   const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
   const [errorText, setErrorText] = useState('')
+  const chat = useLiveChat()
+  const [reply, setReply] = useState('')
+  const [chatSending, setChatSending] = useState(false)
+  const [chatError, setChatError] = useState('')
+  const boxRef = useRef(null)
+
+  // Keep the newest message in view.
+  useEffect(() => {
+    if (boxRef.current) boxRef.current.scrollTop = boxRef.current.scrollHeight
+  }, [chat.messages])
 
   // Used when the mail script isn't set up or can't be reached: open the visitor's email app with their
   // message so the enquiry is never lost.
@@ -36,13 +47,38 @@ const Contact = () => {
       return
     }
 
+    setStatus('sending')
+    setErrorText('')
+
+    // Live chat first: the visitor gets replies right here, and the team gets an email so a new
+    // chat is never missed. If chat isn't set up or fails, fall through to the email form.
+    if (chat.enabled) {
+      try {
+        await chat.start(email, message)
+        if (CONTACT_SCRIPT_URL) {
+          fetch(CONTACT_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              email,
+              message: `[Live chat] ${message}\n\nReply in the inbox: ${window.location.origin}/admin`,
+              website: '',
+              page: window.location.href,
+            }),
+          }).catch(() => {})
+        }
+        setStatus('idle')
+        setMessage('')
+        return
+      } catch (err) {
+        // fall back to email below
+      }
+    }
+
     if (!CONTACT_SCRIPT_URL) {
       openMailApp()
       return
     }
-
-    setStatus('sending')
-    setErrorText('')
     let data
     try {
       // text/plain keeps this a "simple" request, so the browser skips the CORS preflight
@@ -71,9 +107,76 @@ const Contact = () => {
     }
   }
 
+  const handleReply = async (e) => {
+    e.preventDefault()
+    if (!reply.trim() || chatSending) return
+    setChatSending(true)
+    setChatError('')
+    try {
+      await chat.send(reply)
+      setReply('')
+    } catch (err) {
+      setChatError(err.message)
+    } finally {
+      setChatSending(false)
+    }
+  }
+
+  const startOver = () => {
+    chat.reset()
+    setChatError('')
+    setReply('')
+  }
+
+  const chatPanel = chat.conversation && (
+    <div className="left__side chat">
+      <h2 className="contact__title">Chat with CodeHelio</h2>
+      <div className="chat__box" ref={boxRef} role="log" aria-live="polite" aria-label="Chat messages">
+        {chat.messages.map((m) => (
+          <div key={m.id} className={`chat__msg chat__msg--${m.sender}`}>
+            <span className="chat__who">{m.sender === 'admin' ? 'CodeHelio' : 'You'}</span>
+            <p>{m.body}</p>
+            <time dateTime={m.created_at}>
+              {new Date(m.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+            </time>
+          </div>
+        ))}
+        {chat.messages.length > 0 && chat.messages[chat.messages.length - 1].sender === 'visitor' && (
+          <p className="chat__hint">
+            Thanks! A member of our team will reply here soon. If you leave, we will reply
+            to {chat.conversation.visitor_email}.
+          </p>
+        )}
+      </div>
+      <form className="action" onSubmit={handleReply}>
+        <label htmlFor="chat-reply" className="visually-hidden">Your message</label>
+        <input
+          id="chat-reply"
+          type="text"
+          className="email chat__input"
+          placeholder="Type a message"
+          maxLength={2000}
+          autoComplete="off"
+          value={reply}
+          onChange={(e) => setReply(e.target.value)}
+        />
+        <button type="submit" className="button__send" aria-label="Send message" disabled={chatSending}>
+          <i className="uil uil-message"></i>
+        </button>
+      </form>
+      <p className="form__status" role="status">
+        {chatError}
+        {!chatError && (
+          <button type="button" className="chat__restart" onClick={startOver}>Start a new chat</button>
+        )}
+      </p>
+    </div>
+  )
+
   return (
     <section className="contact__section" id="contact">
       <div className="contact__content">
+        {chatPanel || (
         <form className="left__side" onSubmit={handleSubmit}>
           <h2 className="contact__title">Tell us about your project</h2>
           <div>
@@ -127,6 +230,7 @@ const Contact = () => {
             )}
           </p>
         </form>
+        )}
         <div className="right__side">
           <div className="details">
 
